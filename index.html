@@ -2,610 +2,874 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102d35">
-<meta name="description" content="Mobitherm is an early-stage digital health venture exploring smartphone-connected thermal imaging for musculoskeletal recovery monitoring.">
-<title>Mobitherm | Making Recovery More Visible</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-:root {
-  --dark: #102d35;
-  --teal: #16877d;
-  --mint: #e4f3ee;
-  --light: #f7faf9;
-  --text: #30484c;
-  --muted: #6c8082;
-  --white: #ffffff;
-}
+  <title>Mobitherm | Making Recovery More Visible</title>
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta name="description" content="Mobitherm is an early-stage digital health venture exploring smartphone-connected infrared thermal imaging for musculoskeletal recovery monitoring.">
 
-html { scroll-behavior: smooth; }
+  <meta name="theme-color" content="#ffffff">
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--light);
-  color: var(--dark);
-  line-height: 1.7;
-}
+  <link rel="icon" type="image/png" href="logo.png">
 
-.container {
-  width: min(1100px, 90%);
-  margin: auto;
-}
+  <style>
+    :root {
+      --navy: #102d46;
+      --navy-light: #1b405b;
+      --teal: #079c9c;
+      --teal-light: #e8f7f6;
+      --text: #405365;
+      --muted: #718394;
+      --background: #f7fafc;
+      --white: #ffffff;
+      --border: #e5edf1;
+    }
 
-header {
-  background: var(--white);
-  border-bottom: 1px solid #e5eeeb;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-nav {
-  min-height: 75px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
-.logo {
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  text-decoration: none;
-  color: var(--dark);
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
 
-.logo span { color: var(--teal); }
+    a {
+      color: inherit;
+    }
 
-.nav-links {
-  display: flex;
-  gap: 28px;
-}
+    .container {
+      width: min(1120px, 88%);
+      margin: auto;
+    }
 
-.nav-links a {
-  text-decoration: none;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-}
+    /* HEADER */
 
-.nav-links a:hover { color: var(--teal); }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 6%;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
 
-.button {
-  display: inline-block;
-  padding: 13px 23px;
-  background: var(--teal);
-  color: white;
-  text-decoration: none;
-  border-radius: 30px;
-  font-weight: 700;
-  transition: .2s;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
 
-.button:hover { background: #106b64; }
+    .brand img {
+      display: block;
+      width: 285px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
 
-.hero {
-  padding: 100px 0;
-  background: linear-gradient(125deg, #f1f8f5, #e1f1eb);
-}
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  align-items: center;
-  gap: 55px;
-}
+    .main-nav a {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
 
-.eyebrow {
-  color: var(--teal);
-  text-transform: uppercase;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
+    .main-nav a:hover {
+      color: var(--teal);
+    }
 
-h1 {
-  font-size: clamp(42px, 6vw, 68px);
-  line-height: 1.08;
-  letter-spacing: -3px;
-  margin: 20px 0;
-}
+    /* HERO */
 
-h1 span { color: var(--teal); }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 115px 0 110px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(7,156,156,0.12), transparent 32%),
+        linear-gradient(135deg, #f4fafb 0%, #ffffff 65%);
+    }
 
-.hero p {
-  color: var(--text);
-  font-size: 18px;
-  max-width: 620px;
-}
+    .hero-content {
+      max-width: 780px;
+    }
 
-.hero-actions {
-  margin-top: 30px;
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  flex-wrap: wrap;
-}
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 22px;
+      padding: 7px 15px;
+      color: var(--teal);
+      background: var(--teal-light);
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
 
-.secondary-link {
-  color: var(--dark);
-  font-weight: 700;
-  text-decoration: none;
-}
+    .hero h1 {
+      max-width: 760px;
+      margin-bottom: 24px;
+      color: var(--navy);
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -2.5px;
+    }
 
-.visual {
-  min-height: 340px;
-  border-radius: 28px;
-  background:
-    radial-gradient(ellipse at 50% 40%, #fff0a9 3%, #f5a45b 18%,
-    #d75b59 34%, #378e8d 55%, #173f55 76%);
-  box-shadow: 0 25px 55px #102d3525;
-  display: flex;
-  align-items: end;
-  padding: 25px;
-  color: white;
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
+    .hero h1 span {
+      color: var(--teal);
+    }
 
-section { padding: 85px 0; }
+    .hero p {
+      max-width: 680px;
+      margin-bottom: 32px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.8;
+    }
 
-.section-heading {
-  max-width: 720px;
-  margin-bottom: 35px;
-}
+    .primary-button {
+      display: inline-block;
+      padding: 14px 27px;
+      color: white;
+      background: var(--teal);
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
 
-h2 {
-  font-size: clamp(30px, 4vw, 43px);
-  line-height: 1.2;
-  letter-spacing: -1.5px;
-  margin: 12px 0;
-}
+    .primary-button:hover {
+      background: #087f82;
+      transform: translateY(-2px);
+    }
 
-.section-heading p {
-  color: var(--muted);
-  font-size: 17px;
-}
+    /* GENERAL SECTIONS */
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
+    section {
+      padding: 85px 0;
+    }
 
-.card {
-  background: white;
-  border: 1px solid #e3ece8;
-  border-radius: 18px;
-  padding: 27px;
-}
+    .section-heading {
+      max-width: 720px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
 
-.card h3 { margin-bottom: 10px; }
+    .section-heading h2 {
+      margin-bottom: 15px;
+      color: var(--navy);
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
 
-.card p { color: var(--muted); }
+    .section-heading p {
+      color: var(--muted);
+      font-size: 16px;
+    }
 
-.number {
-  color: var(--teal);
-  font-size: 24px;
-  font-weight: 800;
-  margin-bottom: 15px;
-}
+    .section-label {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
 
-.soft { background: var(--mint); }
+    /* ABOUT */
 
-.workflow {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-}
+    .about {
+      background: white;
+    }
 
-.workflow-item {
-  background: white;
-  padding: 23px;
-  border-radius: 15px;
-  border-top: 4px solid var(--teal);
-}
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+    }
 
-.workflow-item h3 { margin-bottom: 9px; }
+    .about-content h2 {
+      margin-bottom: 20px;
+      color: var(--navy);
+      font-size: 38px;
+      line-height: 1.2;
+    }
 
-.workflow-item p {
-  color: var(--muted);
-  font-size: 14px;
-}
+    .about-content p {
+      margin-bottom: 17px;
+      color: var(--muted);
+    }
 
-.research {
-  background: var(--dark);
-  color: white;
-}
+    .about-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 310px;
+      padding: 35px;
+      background: linear-gradient(145deg, #e9f8f7, #f3f7fb);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
 
-.research .eyebrow { color: #8dd8c9; }
+    .visual-circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 205px;
+      height: 205px;
+      color: var(--teal);
+      background: white;
+      border: 2px solid rgba(7,156,156,0.18);
+      border-radius: 50%;
+      box-shadow: 0 15px 45px rgba(16,45,70,0.08);
+      font-size: 64px;
+    }
 
-.research .section-heading p { color: #c5d7d4; }
+    /* TECHNOLOGY */
 
-.research-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
+    .technology {
+      background: var(--background);
+    }
 
-.research-box {
-  padding: 28px;
-  border: 1px solid #ffffff35;
-  border-radius: 18px;
-  background: #ffffff09;
-}
+    .technology-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
 
-.research-box h3 { color: #9de0d2; margin-bottom: 10px; }
+    .technology-card {
+      padding: 28px 23px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
 
-.research-box p { color: #d0dfdc; }
+    .technology-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(16,45,70,0.07);
+    }
 
-.research-box a { color: #9de0d2; }
+    .technology-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 43px;
+      height: 43px;
+      margin-bottom: 20px;
+      color: var(--teal);
+      background: var(--teal-light);
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+    }
 
-.founder-grid {
-  display: grid;
-  grid-template-columns: .8fr 1.2fr;
-  gap: 45px;
-  align-items: start;
-}
+    .technology-card h3 {
+      margin-bottom: 10px;
+      color: var(--navy);
+      font-size: 18px;
+    }
 
-.founder-name {
-  font-size: 34px;
-  line-height: 1.2;
-  margin: 12px 0;
-}
+    .technology-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
 
-.founder-role {
-  color: var(--teal);
-  font-weight: 700;
-}
+    /* RESEARCH */
 
-.founder-copy p {
-  color: var(--muted);
-  margin-bottom: 17px;
-}
+    .research {
+      background: white;
+    }
 
-.education {
-  margin-top: 25px;
-  display: grid;
-  gap: 13px;
-}
+    .research-panel {
+      max-width: 850px;
+      margin: auto;
+      padding: 42px;
+      background: #f5fafb;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+    }
 
-.education div {
-  padding: 17px;
-  background: white;
-  border: 1px solid #e3ece8;
-  border-radius: 13px;
-}
+    .research-panel h3 {
+      margin-bottom: 15px;
+      color: var(--navy);
+      font-size: 23px;
+    }
 
-.education span {
-  display: block;
-  color: var(--muted);
-  font-size: 14px;
-}
+    .research-panel p {
+      margin-bottom: 16px;
+      color: var(--muted);
+    }
 
-.contact-box {
-  background: linear-gradient(120deg, #e2f3ed, #edf4f8);
-  border-radius: 25px;
-  padding: 45px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
-}
+    .research-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px 0;
+    }
 
-.contact-box p {
-  color: var(--muted);
-  max-width: 650px;
-}
+    .research-facts span {
+      padding: 8px 13px;
+      color: var(--navy-light);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
 
-footer {
-  padding: 30px 0;
-  border-top: 1px solid #e1eae6;
-  color: var(--muted);
-  font-size: 14px;
-}
+    .publication-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+    }
 
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
+    .publication-link:hover {
+      text-decoration: underline;
+    }
 
-footer a {
-  color: var(--teal);
-  text-decoration: none;
-}
+    /* FOUNDER */
 
-.disclaimer {
-  margin-top: 15px;
-  font-size: 12px;
-  max-width: 900px;
-}
+    .founder {
+      background: var(--background);
+    }
 
-@media(max-width: 760px) {
-  .hero-grid, .founder-grid, .research-grid {
-    grid-template-columns: 1fr;
-  }
+    .founder-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      align-items: center;
+      gap: 35px;
+      max-width: 850px;
+      margin: auto;
+      padding: 40px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
 
-  .cards { grid-template-columns: 1fr; }
-  .workflow { grid-template-columns: 1fr 1fr; }
-  .nav-links { display: none; }
-  .hero { padding: 70px 0; }
-  .contact-box { display: block; padding: 30px; }
-  .contact-box .button { margin-top: 20px; }
-}
+    .founder-avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 155px;
+      height: 155px;
+      color: white;
+      background: linear-gradient(145deg, var(--navy), var(--teal));
+      border-radius: 50%;
+      font-size: 42px;
+      font-weight: 700;
+    }
 
-@media(max-width: 450px) {
-  .workflow { grid-template-columns: 1fr; }
-  section { padding: 65px 0; }
-}
-</style>
+    .founder-card h3 {
+      margin-bottom: 5px;
+      color: var(--navy);
+      font-size: 25px;
+    }
+
+    .founder-role {
+      display: block;
+      margin-bottom: 17px;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .founder-card p {
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      padding: 85px 0;
+      color: white;
+      background: var(--navy);
+      text-align: center;
+    }
+
+    .contact h2 {
+      margin-bottom: 15px;
+      font-size: clamp(30px, 4vw, 42px);
+    }
+
+    .contact p {
+      max-width: 600px;
+      margin: 0 auto 25px;
+      color: #d0dce5;
+    }
+
+    .contact .primary-button {
+      color: var(--navy);
+      background: white;
+    }
+
+    .contact .primary-button:hover {
+      background: #e7f7f6;
+    }
+
+    .contact-email {
+      display: block;
+      margin-top: 20px;
+      color: #a8e4df;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* DISCLAIMER AND FOOTER */
+
+    .disclaimer {
+      padding: 24px 0;
+      color: var(--muted);
+      background: #f5f8fa;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: 25px 0;
+      color: #a9b7c3;
+      background: #0b2237;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #a8e4df;
+      text-decoration: none;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .site-header {
+        flex-direction: column;
+        padding: 14px 5%;
+      }
+
+      .brand img {
+        width: 260px;
+      }
+
+      .main-nav {
+        justify-content: center;
+        gap: 17px;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .technology-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 75px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .technology-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .founder-card {
+        grid-template-columns: 1fr;
+        padding: 28px;
+        text-align: center;
+      }
+
+      .founder-avatar {
+        margin: auto;
+      }
+
+      .research-panel {
+        padding: 27px;
+      }
+
+      .main-nav {
+        gap: 12px 17px;
+      }
+
+      .main-nav a {
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#home">mobi<span>therm</span></a>
+  <!-- HEADER -->
 
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#technology">Technology</a>
-        <a href="#research">Research</a>
-        <a href="#founder">Founder</a>
-      </div>
+  <header class="site-header">
+    <a href="#home" class="brand" aria-label="Mobitherm home">
+      <img src="logo.png" alt="Mobitherm — Making Recovery More Visible">
+    </a>
 
-      <a class="button" href="mailto:mohammedsalehs713@gmail.com?subject=Mobitherm%20Enquiry">Contact</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#technology">Technology</a>
+      <a href="#research">Research</a>
+      <a href="#founder">Founder</a>
+      <a href="#contact">Contact</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main>
+  <main>
 
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">Digital Health · Medical Imaging</div>
+    <!-- HERO -->
 
-      <h1>Making recovery <span>more visible.</span></h1>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Digital Health Innovation</span>
 
-      <p>
-        Mobitherm is an early-stage digital health venture exploring
-        smartphone-connected thermal imaging to support musculoskeletal
-        recovery monitoring in physiotherapy and rehabilitation.
-      </p>
+          <h1>
+            Making <span>Recovery</span> More Visible.
+          </h1>
 
-      <div class="hero-actions">
-        <a class="button" href="mailto:mohammedsalehs713@gmail.com?subject=Mobitherm%20Enquiry">
-          Connect with us
-        </a>
-        <a class="secondary-link" href="#about">Discover Mobitherm →</a>
+          <p>
+            Exploring the potential of smartphone-connected infrared
+            thermal imaging to support musculoskeletal recovery
+            monitoring in physiotherapy and rehabilitation.
+          </p>
+
+          <a href="#about" class="primary-button">
+            Discover Mobitherm
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="visual">
-      Illustrative thermal-inspired visual · Not a clinical scan
-    </div>
-  </div>
-</section>
+    <!-- ABOUT -->
 
-<section id="about">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">About Mobitherm</div>
-      <h2>Exploring a new perspective on recovery monitoring.</h2>
-      <p>
-        Monitoring musculoskeletal recovery involves understanding changes
-        over time. Mobitherm is exploring how thermal imaging and mobile
-        technology could provide an additional visual resource for
-        physiotherapy and rehabilitation professionals.
-      </p>
-    </div>
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-content">
 
-    <div class="cards">
-      <div class="card">
-        <div class="number">01</div>
-        <h3>Visual monitoring</h3>
-        <p>
-          Explore thermal imaging as an additional method for documenting
-          surface-temperature patterns.
-        </p>
+          <div>
+            <span class="section-label">About Mobitherm</span>
+
+            <h2>
+              Exploring a new perspective on recovery monitoring.
+            </h2>
+
+            <p>
+              Mobitherm is an early-stage digital health venture
+              exploring the integration of infrared thermal imaging,
+              smartphone technology and image processing for
+              musculoskeletal recovery monitoring.
+            </p>
+
+            <p>
+              The concept focuses on making thermal-image capture
+              and review more accessible, with the longer-term aim
+              of exploring how this technology could complement
+              physiotherapy and rehabilitation workflows.
+            </p>
+
+            <p>
+              Our approach is grounded in medical imaging,
+              engineering and preliminary research.
+            </p>
+          </div>
+
+          <div class="about-visual">
+            <div class="visual-circle" aria-hidden="true">
+              ◉
+            </div>
+          </div>
+
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div class="number">02</div>
-        <h3>Progress comparison</h3>
-        <p>
-          Develop workflows for reviewing thermal images captured at
-          different stages of rehabilitation.
-        </p>
+    <!-- TECHNOLOGY -->
+
+    <section class="technology" id="technology">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-label">Technology Concept</span>
+
+          <h2>
+            Connecting imaging with digital technology.
+          </h2>
+
+          <p>
+            The Mobitherm concept brings together complementary
+            technologies to explore structured thermal-image
+            monitoring.
+          </p>
+        </div>
+
+        <div class="technology-grid">
+
+          <article class="technology-card">
+            <div class="technology-number">01</div>
+            <h3>Capture</h3>
+            <p>
+              Explore infrared image acquisition using a
+              compatible thermal camera connected to a mobile device.
+            </p>
+          </article>
+
+          <article class="technology-card">
+            <div class="technology-number">02</div>
+            <h3>Process</h3>
+            <p>
+              Investigate image-processing methods for extracting
+              and organising thermal-image information.
+            </p>
+          </article>
+
+          <article class="technology-card">
+            <div class="technology-number">03</div>
+            <h3>Review</h3>
+            <p>
+              Explore mobile-based presentation and review of
+              captured thermal images.
+            </p>
+          </article>
+
+          <article class="technology-card">
+            <div class="technology-number">04</div>
+            <h3>Compare</h3>
+            <p>
+              Investigate structured comparison of thermal images
+              across different monitoring sessions.
+            </p>
+          </article>
+
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div class="number">03</div>
-        <h3>Mobile technology</h3>
-        <p>
-          Investigate a smartphone-connected approach designed around
-          accessibility and practical clinical workflows.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- RESEARCH -->
 
-<section class="soft" id="technology">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">Technology vision</div>
-      <h2>Connecting thermal imaging with mobile technology.</h2>
-      <p>
-        The Mobitherm concept combines a compatible infrared camera,
-        smartphone technology and image-processing methods to explore
-        structured thermal-image review.
-      </p>
-    </div>
+    <section class="research" id="research">
+      <div class="container">
 
-    <div class="workflow">
-      <div class="workflow-item">
-        <h3>01. Capture</h3>
-        <p>Acquire thermal images using a compatible infrared camera.</p>
-      </div>
+        <div class="section-heading">
+          <span class="section-label">Research Foundation</span>
 
-      <div class="workflow-item">
-        <h3>02. Process</h3>
-        <p>Explore image processing and thermal-image presentation.</p>
-      </div>
+          <h2>
+            Built on research and technical exploration.
+          </h2>
 
-      <div class="workflow-item">
-        <h3>03. Review</h3>
-        <p>Examine relevant image regions and thermal patterns.</p>
-      </div>
+          <p>
+            Mobitherm's initial direction developed from postgraduate
+            research combining medical imaging and mobile technology.
+          </p>
+        </div>
 
-      <div class="workflow-item">
-        <h3>04. Compare</h3>
-        <p>Work towards structured comparison across follow-up sessions.</p>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="research-panel">
 
-<section class="research" id="research">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">Research foundation</div>
-      <h2>Inspired by postgraduate research in medical imaging.</h2>
-      <p>
-        Mobitherm builds on research exploring the integration of mobile
-        applications and infrared imaging for musculoskeletal rehabilitation
-        and physiotherapy assessment.
-      </p>
-    </div>
+          <h3>
+            Mobile-integrated infrared thermal imaging
+          </h3>
 
-    <div class="research-grid">
-      <div class="research-box">
-        <h3>Research experience</h3>
-        <p>
-          The MSc project explored infrared image acquisition, Android
-          application prototyping and MATLAB-based thermal-image processing.
-          The preliminary research involved 17 healthy volunteers, as
-          described in the venture research materials.
-        </p>
-      </div>
+          <p>
+            The underlying MSc research explored the integration
+            of a mobile application with infrared imaging for
+            musculoskeletal assessment and monitoring in
+            physiotherapy and rehabilitation.
+          </p>
 
-      <div class="research-box">
-        <h3>2024 Research Publication</h3>
-        <p>
-          Research arising from the MSc project was published in the
-          Journal of Clinical Case Reports.
-        </p>
-        <p style="margin-top:15px">
-          <a href="https://doi.org/10.46619/joccr.2024.7-1162" target="_blank" rel="noopener">
+          <p>
+            The preliminary project involved infrared image
+            acquisition using a FLIR One camera, Android
+            application prototyping and MATLAB-based
+            thermal-image processing.
+          </p>
+
+          <div class="research-facts">
+            <span>17 healthy volunteers</span>
+            <span>Infrared thermal imaging</span>
+            <span>Android application prototype</span>
+            <span>MATLAB image processing</span>
+          </div>
+
+          <p>
+            Research arising from this postgraduate project
+            was published in the
+            <em>Journal of Clinical Case Reports</em> in 2024.
+          </p>
+
+          <a
+            class="publication-link"
+            href="https://doi.org/10.46619/joccr.2024.7-1162"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             View research publication →
           </a>
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="founder">
-  <div class="container founder-grid">
-    <div>
-      <div class="eyebrow">Founder</div>
-      <h2 class="founder-name">Mohammed Aboo Saleh</h2>
-      <div class="founder-role">Founder, Mobitherm</div>
-
-      <div class="education">
-        <div>
-          <strong>MSc Medical Imaging</strong>
-          <span>University of Dundee, United Kingdom</span>
-        </div>
-
-        <div>
-          <strong>BTech Electronics & Communication Engineering</strong>
-          <span>Engineering and technology background</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="founder-copy">
-      <p>
-        Mohammed Aboo Saleh is the founder of Mobitherm. His academic
-        interests and research experience are focused on medical imaging,
-        biomedical technology and digital health.
-      </p>
+    <!-- FOUNDER -->
 
-      <p>
-        During his postgraduate studies at the University of Dundee,
-        he explored the integration of a mobile application with infrared
-        imaging to support the assessment and monitoring of musculoskeletal
-        problems during rehabilitation and physiotherapy.
-      </p>
+    <section class="founder" id="founder">
+      <div class="container">
 
-      <p>
-        His research involved a FLIR One infrared camera, Android
-        application prototyping and MATLAB-based image processing.
-        This experience provided the research foundation for the Mobitherm
-        concept.
-      </p>
+        <div class="section-heading">
+          <span class="section-label">Founder</span>
+          <h2>The person behind Mobitherm.</h2>
+        </div>
 
-      <p>
-        The venture is focused on further technology development,
-        collaboration with clinical stakeholders and appropriate
-        technical and clinical evaluation.
-      </p>
-    </div>
-  </div>
-</section>
+        <div class="founder-card">
 
-<section class="soft" id="contact">
-  <div class="container">
-    <div class="contact-box">
-      <div>
-        <div class="eyebrow">Get in touch</div>
+          <div class="founder-avatar" aria-label="Founder initials">
+            MS
+          </div>
+
+          <div>
+            <h3>Mohammed Aboo Saleh</h3>
+
+            <span class="founder-role">
+              Founder, Mobitherm
+            </span>
+
+            <p>
+              Mohammed holds an MSc in Medical Imaging from the
+              University of Dundee, United Kingdom, and a BTech
+              in Electronics and Communication Engineering.
+            </p>
+
+            <p>
+              His postgraduate research explored the integration
+              of mobile technology with infrared thermal imaging
+              for musculoskeletal assessment and monitoring,
+              combining medical imaging, application prototyping
+              and image-processing techniques.
+            </p>
+
+            <p>
+              Mobitherm builds on this interdisciplinary foundation,
+              exploring opportunities at the intersection of
+              medical imaging, engineering and digital health.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+      <div class="container">
+
+        <span class="section-label" style="color:#a8e4df;">
+          Get in Touch
+        </span>
+
         <h2>Let's explore the future of recovery monitoring.</h2>
+
         <p>
-          Mobitherm welcomes conversations with healthcare professionals,
-          physiotherapists, researchers, technology collaborators and
-          early-stage supporters.
+          For research discussions, collaboration opportunities
+          and enquiries about Mobitherm, please get in touch.
         </p>
+
+        <a
+          href="mailto:mohammedsalehs713@gmail.com"
+          class="primary-button"
+        >
+          Contact Mobitherm
+        </a>
+
+        <a
+          href="mailto:mohammedsalehs713@gmail.com"
+          class="contact-email"
+        >
+          mohammedsalehs713@gmail.com
+        </a>
+
       </div>
+    </section>
 
-      <a class="button" href="mailto:mohammedsalehs713@gmail.com?subject=Mobitherm%20Enquiry">
-        Email Mobitherm
-      </a>
+  </main>
+
+  <!-- DISCLAIMER -->
+
+  <div class="disclaimer">
+    <div class="container">
+      <strong>Development and research notice:</strong>
+      Mobitherm is an early-stage venture. Its technology concept
+      remains under development and evaluation. The preliminary
+      research described on this website does not establish
+      clinical effectiveness, diagnostic accuracy or regulatory
+      approval. Mobitherm is not currently presented as a
+      clinically validated diagnostic device. Thermal imaging
+      should not replace professional medical assessment.
     </div>
   </div>
-</section>
 
-</main>
+  <!-- FOOTER -->
 
-<footer>
-  <div class="container">
-    <div class="footer-content">
-      <span>© <span id="year"></span> Mobitherm. All rights reserved.</span>
-      <a href="mailto:mohammedsalehs713@gmail.com">mohammedsalehs713@gmail.com</a>
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="year">2026</span> Mobitherm.
+        All rights reserved.
+      </p>
+      <p>
+        Making Recovery More Visible.
+      </p>
     </div>
+  </footer>
 
-    <p class="disclaimer">
-      Mobitherm is an early-stage concept under development. It is not
-      currently presented as a clinically validated or approved diagnostic
-      device. Thermal imaging should not replace professional clinical
-      assessment.
-    </p>
-  </div>
-</footer>
-
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 </body>
 </html>
