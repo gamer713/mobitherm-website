@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mobitherm is developing smartphone-connected thermal imaging to help physiotherapy clinics track musculoskeletal recovery over time.">
+  <meta name="theme-color" content="#0b2528">
+  <title>Mobitherm | See recovery more clearly</title>
+  <style>
+    :root{--ink:#102b30;--muted:#617579;--teal:#147f78;--mint:#dff3ed;--blue:#e8f0fb;--paper:#f7faf8;--line:#dce8e4;--white:#fff;--gold:#d4a85d}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(247,250,248,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;letter-spacing:-.04em;font-size:1.35rem}.brand span{color:var(--teal)}
+    .navlinks{display:flex;gap:22px;align-items:center}.navlinks a{text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:650}.navlinks a:hover{color:var(--teal)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:750;background:var(--teal);color:white;border:1px solid var(--teal);transition:.2s}.btn:hover{transform:translateY(-2px);background:#0e6963}.btn.ghost{background:transparent;color:var(--ink);border-color:#b9ceca}
+    .hero{padding:88px 0 74px;background:radial-gradient(circle at 82% 22%,#d7eee7 0,transparent 27%),linear-gradient(135deg,#f7faf8 0%,#edf5f2 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}.eyebrow{color:var(--teal);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;font-weight:850}
+    h1{font-size:clamp(2.8rem,6vw,5.1rem);line-height:1.02;letter-spacing:-.065em;margin:18px 0 22px;max-width:720px}
+    .lead{font-size:1.18rem;color:#496166;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}.fine{font-size:.82rem;color:var(--muted)}
+    .thermal-card{min-height:360px;border-radius:28px;background:#0b2528;position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 25px 70px #0b25282b}
+    .thermal-card:before,.thermal-card:after{content:"";position:absolute;border-radius:50%;filter:blur(2px)}
+    .thermal-card:before{width:260px;height:260px;background:radial-gradient(circle,#fff0a8 0 5%,#f7a34c 17%,#d84e54 34%,#3c9b9a 56%,#173d58 72%,transparent 74%);opacity:.95}
+    .thermal-card:after{width:340px;height:340px;border:1px solid #b9e4d955;box-shadow:0 0 0 28px #b9e4d90a,0 0 0 58px #b9e4d908}
+    .thermal-label{position:absolute;bottom:24px;left:26px;color:#d7efea;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+    .thermal-note{position:absolute;top:22px;right:22px;border:1px solid #b9e4d955;border-radius:99px;padding:7px 11px;color:#d7efea;font-size:.72rem}
+    section{padding:82px 0}.section-head{max-width:720px;margin-bottom:34px}.section-head h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.05em;margin:10px 0 14px}.section-head p{color:var(--muted);font-size:1.05rem}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 28px #102b3008}.card.tint{background:var(--mint)}.card.blue{background:var(--blue)}
+    .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:white;font-weight:800;margin-bottom:18px}
+    h3{font-size:1.13rem;letter-spacing:-.02em;margin:0 0 9px}.card p{margin:0;color:var(--muted)}
+    .workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border-top:3px solid var(--teal);padding:20px 16px;background:white;border-radius:0 0 16px 16px}
+    .step b{display:block;margin-bottom:8px}.step p{margin:0;color:var(--muted);font-size:.92rem}
+    .band{background:#0b2528;color:white}.band .section-head p{color:#b9ceca}.band .eyebrow{color:#8bd2c3}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{border:1px solid #ffffff2b;border-radius:18px;padding:22px}.stat strong{font-size:2rem;display:block;letter-spacing:-.05em;color:#a8e0d2}.stat span{color:#c6d8d5;font-size:.9rem}
+    .price{font-size:1.8rem;font-weight:850;letter-spacing:-.04em;color:var(--teal);margin:8px 0}
+    .budget{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:190px 1fr 48px;gap:14px;align-items:center;font-size:.92rem}.track{height:10px;border-radius:99px;background:#e7efec;overflow:hidden}.fill{height:100%;background:var(--teal);border-radius:99px}
+    .note{padding:16px 18px;background:#fff8e9;border:1px solid #f0dfba;border-radius:14px;color:#69532d;font-size:.88rem}
+    .roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.phase{padding:20px;border-radius:16px;background:white;border:1px solid var(--line)}.phase small{color:var(--teal);font-weight:850;text-transform:uppercase;letter-spacing:.1em}
+    .teamline{display:grid;grid-template-columns:1fr 1fr;gap:18px}.teamline .card{height:100%}
+    .cta{background:linear-gradient(135deg,#dff3ed,#e8f0fb);border:1px solid var(--line);border-radius:26px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:800px){.hero-grid,.grid2,.teamline{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.workflow,.roadmap{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.navlinks{display:none}.hero{padding:60px 0}.thermal-card{min-height:280px}.cta{display:block}.cta .btn{margin-top:16px}}
+    @media(max-width:480px){.workflow,.roadmap{grid-template-columns:1fr}.barrow{grid-template-columns:1fr 42px}.barrow .track{grid-column:1/-1;grid-row:2}.wrap{width:min(100% - 28px,1120px)}section{padding:62px 0}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#top" aria-label="Mobitherm home">mobi<span>therm</span></a>
+  <div class="navlinks"><a href="#technology">Technology</a><a href="#evidence">Evidence</a><a href="#business">Business</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a></div>
+  <a class="btn" href="mailto:mohammedsalehs713@gmail.com?subject=Mobitherm%20-%20Partnership%20Enquiry">Contact the team</a>
+</nav></div></header>
+<main id="top">
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="eyebrow">Digital health · Biomedical engineering</div>
+      <h1>Don’t guess recovery.<br><span style="color:var(--teal)">See it.</span></h1>
+      <p class="lead">Mobitherm is developing a smartphone-connected thermal imaging platform to help physiotherapy clinics visualise and track musculoskeletal recovery over time.</p>
+      <div class="actions"><a class="btn" href="#technology">Explore the technology</a><a class="btn ghost" href="#evidence">Research foundation</a></div>
+      <p class="fine">Early-stage venture · Research proof of concept completed · Mobile product and clinical validation in development</p>
+    </div>
+    <div class="thermal-card" role="img" aria-label="Abstract thermal-inspired graphic, illustrative and not patient data"><span class="thermal-note">Illustrative visual</span><span class="thermal-label">Thermal patterns · Recovery tracking</span></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="section-head"><div class="eyebrow">The problem</div><h2>Recovery is difficult to measure consistently.</h2><p>In everyday physiotherapy, progress is often assessed through palpation, pain scores and patient-reported symptoms. These remain important, but they do not always provide an objective visual record that patients and clinicians can compare between visits.</p></div>
+    <div class="grid3">
+      <article class="card tint"><div class="num">01</div><h3>Subjective assessment</h3><p>Clinicians rely on touch, symptoms and functional assessment, with limited visual documentation of changing tissue-temperature patterns.</p></article>
+      <article class="card blue"><div class="num">02</div><h3>Progress is hard to see</h3><p>Patients may struggle to understand changes across rehabilitation visits when progress is not made visible in a consistent way.</p></article>
+      <article class="card"><div class="num">03</div><h3>Access and affordability</h3><p>Dedicated thermal imaging systems can be difficult for smaller outpatient physiotherapy clinics to access.</p></article>
+    </div>
+  </div></section>
+
+  <section id="technology" style="background:#edf5f2"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">The proposed solution</div><h2>A clinic-friendly thermal tracking workflow.</h2><p>Mobitherm aims to combine a smartphone, a compatible clip-on infrared camera and software for repeatable scan review. The intended role is recovery monitoring—not standalone diagnosis.</p></div>
+    <div class="workflow">
+      <div class="step"><b>1 · Capture</b><p>Acquire thermal images using a compatible clip-on infrared camera.</p></div>
+      <div class="step"><b>2 · Calibrate</b><p>Account for sensor characteristics and capture conditions to support comparability.</p></div>
+      <div class="step"><b>3 · Analyse</b><p>Identify relevant regions of interest and examine temperature patterns.</p></div>
+      <div class="step"><b>4 · Compare</b><p>Align follow-up scans to help clinicians review changes over time.</p></div>
+    </div>
+    <p class="fine" style="margin-top:20px">These are product-development objectives. Automated region detection, radiometric calibration and scan alignment require further engineering and validation.</p>
+  </div></section>
+
+  <section id="evidence"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Research foundation</div><h2>Built on medical-imaging research.</h2><p>The concept builds on the founder’s MSc Medical Imaging research at the University of Dundee, using infrared thermography and MATLAB analysis to investigate changes in thermal patterns before and after massage.</p></div>
+    <div class="stats">
+      <div class="stat"><strong>17</strong><span>Healthy volunteers included in the MSc research</span></div>
+      <div class="stat"><strong>2024</strong><span>Peer-reviewed publication in the Journal of Clinical Case Reports</span></div>
+      <div class="stat"><strong>TRL 3–4</strong><span>Founder-estimated technology maturity stated in the venture deck</span></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Research publication</h3><p>Journal of Clinical Case Reports, 2024. DOI: <a href="https://doi.org/10.46619/joccr.2024.7-1162" target="_blank" rel="noopener">10.46619/joccr.2024.7-1162</a>.</p><p style="margin-top:10px">The research is an early proof of concept, not a clinical trial. It does not establish diagnostic accuracy or clinical effectiveness.</p></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Market opportunity</div><h2>Starting with physiotherapy clinics.</h2><p>The initial commercial hypothesis is a business-to-business subscription for clinics, with an initial focus on Kerala and later expansion subject to validation and local requirements.</p></div>
+    <div class="stats">
+      <div class="stat"><strong>India</strong><span>Initial beachhead market · Kerala first</span></div>
+      <div class="stat"><strong>UK</strong><span>Potential later market · Scotland first</span></div>
+      <div class="stat"><strong>Germany</strong><span>Potential expansion market · major cities</span></div>
+    </div>
+  </div></section>
+
+  <section id="business"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Business model & go-to-market</div><h2>Recurring clinic revenue, validated through pilots.</h2><p>The commercial model is a working hypothesis. Pricing and willingness to pay will be tested with clinics before scale-up.</p></div>
+    <div class="grid3">
+      <article class="card tint"><h3>Clinic subscription</h3><div class="price">₹2,000–3,000</div><p>Per clinic per month — proposed India pricing for software, patient records, scan comparison and reporting.</p></article>
+      <article class="card blue"><h3>Camera supply</h3><div class="price">At cost + margin</div><p>Compatible clip-on thermal camera supplied as a one-time hardware purchase. Final sourcing and pricing remain to be confirmed.</p></article>
+      <article class="card"><h3>Early pilot</h3><div class="price">3 months</div><p>Proposed free pilot period for early clinics in exchange for structured feedback and permission-based case studies.</p></article>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <article class="card"><h3>Initial marketing and customer acquisition</h3><p>Founder-led outreach to physiotherapy clinics; pilot partnerships with rehabilitation departments; clinical-advisor introductions; demonstrations at physiotherapy and rehabilitation networks; and evidence-led case studies after appropriate consent.</p></article>
+      <article class="card"><h3>Revenue planning scenario</h3><p>At the proposed ₹2,500 monthly subscription, 50 clinics represent approximately ₹15 lakh annual recurring revenue; 200 clinics approximately ₹60 lakh; and 1,000 clinics approximately ₹3 crore. These are illustrative run-rate scenarios, not current revenue or contracted customers.</p></article>
+    </div>
+  </div></section>
+
+  <section style="background:#edf5f2"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Funding plan</div><h2>Indicative pre-seed requirement: under €100,000.</h2><p>The founder’s current planning estimate is for an 18-month development and validation phase. The final budget will depend on supplier quotations, hiring costs and clinical-partner scope.</p></div>
+    <div class="card">
+      <div class="budget">
+        <div class="barrow"><span>Team and hiring</span><div class="track"><div class="fill" style="width:40%"></div></div><b>40%</b></div>
+        <div class="barrow"><span>Clinical validation and pilots</span><div class="track"><div class="fill" style="width:25%"></div></div><b>25%</b></div>
+        <div class="barrow"><span>Product and devices</span><div class="track"><div class="fill" style="width:20%"></div></div><b>20%</b></div>
+        <div class="barrow"><span>Regulatory and IP</span><div class="track"><div class="fill" style="width:10%"></div></div><b>10%</b></div>
+        <div class="barrow"><span>Contingency</span><div class="track"><div class="fill" style="width:5%"></div></div><b>5%</b></div>
+      </div>
+      <p class="fine" style="margin-top:20px">Indicative allocation from the current venture plan; not a formal investment offer or audited budget.</p>
+    </div>
+  </div></section>
+
+  <section id="roadmap"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Development roadmap</div><h2>From research proof of concept to clinical validation.</h2><p>The next milestones are designed to reduce technical, clinical and commercial uncertainty in stages.</p></div>
+    <div class="roadmap">
+      <div class="phase"><small>Months 1–3</small><h3>Build</h3><p>Develop the mobile-ready analysis module and define camera compatibility requirements.</p></div>
+      <div class="phase"><small>Months 4–6</small><h3>Connect</h3><p>Integrate compatible thermal cameras and test an alpha prototype in controlled conditions.</p></div>
+      <div class="phase"><small>Months 7–9</small><h3>Pilot</h3><p>Recruit approximately five pilot clinics and establish a hospital rehabilitation validation partner.</p></div>
+      <div class="phase"><small>Months 10–12</small><h3>Refine</h3><p>Use pilot feedback to refine workflow, pricing, evidence requirements and the next funding plan.</p></div>
+    </div>
+  </div></section>
+
+  <section id="team" style="background:#edf5f2"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Founding team</div><h2>Medical imaging meets instrumentation engineering.</h2></div>
+    <div class="teamline">
+      <article class="card"><h3>Mohammed Aboo Saleh</h3><p><b>Founder</b></p><p style="margin-top:10px">MSc Medical Imaging, University of Dundee; BTech Electronics & Communication Engineering, CUSAT. Research experience in infrared thermography, MATLAB thermal-image analysis and mobile-app prototyping, with biomedical electronics experience.</p></article>
+      <article class="card"><h3>Mohammed Sahal P. Siddique</h3><p><b>Co-founder</b></p><p style="margin-top:10px">BTech Instrumentation Technology, CUSAT; NEBOSH IGC; eight years of instrumentation engineering experience in Qatar across sensors, controllers, data acquisition, maintenance and safety. Supports technical, QHSE, sales and marketing activities.</p></article>
+    </div>
+    <p class="fine" style="margin-top:18px">Mobitherm is also seeking clinical, regulatory and software/AI advisors, alongside a mobile and computer-vision engineering capability.</p>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="cta"><div><div class="eyebrow">Partner with Mobitherm</div><h2 style="font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;letter-spacing:-.05em;margin:10px 0">Help make recovery more visible.</h2><p style="color:var(--muted);margin:0">We welcome conversations with physiotherapy clinics, rehabilitation departments, clinical researchers, medtech mentors and early-stage investors.</p></div><a class="btn" href="mailto:mohammedsalehs713@gmail.com?subject=Mobitherm%20Partnership%20Enquiry">Contact Mobitherm</a></div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Mobitherm · Smart mobile thermography for musculoskeletal recovery</span><span><a href="mailto:mohammedsalehs713@gmail.com">mohammedsalehs713@gmail.com</a></span></div><div class="wrap fine" style="margin-top:12px">Mobitherm is an early-stage product concept. It is not currently presented as a validated diagnostic device. Product capabilities, pricing, market estimates and milestones are subject to development and validation.</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
